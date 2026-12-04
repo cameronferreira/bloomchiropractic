@@ -788,6 +788,13 @@ details[open] .faq__question        { color: var(--sage-dark); }
 .condition-card.condition-card--current { border-color: var(--sage); box-shadow: inset 0 0 0 1px var(--sage); }
 .condition-card.condition-card--current:hover { transform: none; box-shadow: inset 0 0 0 1px var(--sage); border-color: var(--sage); }
 .condition-card__here { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sage-dark); }
+/* "Other things we treat" sits right above booking: tighter gap between the two */
+.section.page-section--related { padding-bottom: 64px; }
+.condition-page .page-section--related + .booking.section { padding-top: 64px; }
+@media (max-width: 600px) {
+  .section.page-section--related { padding-bottom: 40px; }
+  .condition-page .page-section--related + .booking.section { padding-top: 40px; }
+}
 .condition-page .divider-motif { padding: 0; }
 .page-section .section__heading { margin-bottom: 20px; }
 .page-section__inner > p { font-size: 17px; line-height: 1.7; color: var(--text); margin-bottom: 20px; }

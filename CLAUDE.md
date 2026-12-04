@@ -4,8 +4,7 @@ Static site for Dr. Melissa Crestani's chiropractic practice, live at https://ww
 
 ## Workflow
 
-- **Default: commit and push every finished, verified change to `main` without asking.** GitHub Pages publishes it in about 40 seconds. Keep each change in its own commit so it can be reverted on its own. Don't build preview pages unless asked.
-- **Staging:** when the owner says "put it on staging", "preview" or "show me first", make the change, run `scripts/deploy-staging.sh`, and send https://staging.bloomchiro.co.za. Push to `main` only after they say "push it live".
+- **Default (since 2026-12-04): staging first.** Make the change, commit it on `main` (one commit per change so it can be reverted on its own), run `scripts/deploy-staging.sh`, and send https://staging.bloomchiro.co.za. Run `git push origin main` only after the owner says "push it live"; GitHub Pages then publishes in about 40 seconds. Don't build comparison pages unless asked.
 - **Undo:** "revert the last change" means `git revert` the relevant commit and push.
 - On a Mac that hasn't been used for a while, `git pull` before making changes.
 - Pushing must use the GitHub account **cameronferreira** (`gh auth switch -u cameronferreira`, `gh auth setup-git`). The account rebelcameron cannot push to this repo.

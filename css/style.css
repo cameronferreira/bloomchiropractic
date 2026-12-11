@@ -19,10 +19,11 @@
   --sage-pale:  #D4E0D4;
   --blush:      #F2E8E0;
   --gold:       #A8903A;
+  --gold-text:  #76641F; /* gold for small text: 4.5:1+ on warm-white and blush */
   --forest:     #1E2D1F;
   --warm-white: #FAFAF7;
   --text:       #2C3A2E;
-  --text-muted: #6A7A6C;
+  --text-muted: #56645A; /* 4.5:1+ on warm-white, blush and sage-pale */
   --border:     #DDE8DD;
   --card-bg:    #FFFFFF;
   --radius-sm:  6px;
@@ -72,7 +73,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-text);
   margin-bottom: 12px;
 }
 .hero__heading {
@@ -656,7 +657,7 @@ details[open] .faq__question        { color: var(--sage-dark); }
 .legal ul { list-style: disc; padding-left: 20px; display: grid; gap: 10px; margin-bottom: 14px; }
 .legal a, .legal__link-btn { color: var(--sage-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .legal__link-btn { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
-.legal .section__eyebrow { color: var(--gold); text-align: left; }
+.legal .section__eyebrow { color: var(--gold-text); text-align: left; }
 .legal .btn--primary { color: #fff; text-decoration: none; }
 .legal__table-wrap { overflow-x: auto; margin: 8px 0 18px; }
 .legal__table { width: 100%; border-collapse: collapse; font-size: 14px; }

@@ -315,3 +315,33 @@ if ('IntersectionObserver' in window) {
     }).observe(heroBookBtn);
   }
 }
+
+/* ── Bookem widget: load only when the booking section gets close ──
+   The widget pulls in ~1.5 MB (Stripe, reCAPTCHA), so it waits until the
+   visitor scrolls near #book or taps a Book link. */
+const bookemWidget = document.querySelector('bookem-widget');
+if (bookemWidget) {
+  let bookemLoaded = false;
+  const loadBookem = () => {
+    if (bookemLoaded) return;
+    bookemLoaded = true;
+    const s = document.createElement('script');
+    s.src = 'https://embed.bookem.com/embed.js';
+    document.body.appendChild(s);
+  };
+  if ('IntersectionObserver' in window) {
+    const bookemObserver = new IntersectionObserver((entries) => {
+      if (entries.some(e => e.isIntersecting)) {
+        bookemObserver.disconnect();
+        loadBookem();
+      }
+    }, { rootMargin: '1200px 0px' });
+    bookemObserver.observe(bookemWidget);
+  } else {
+    loadBookem();
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (a && a.hash === '#book') loadBookem();
+  }, true);
+}

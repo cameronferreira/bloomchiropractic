@@ -549,7 +549,7 @@ details[open] .faq__question        { color: var(--sage-dark); }
   border-bottom: 1px solid rgba(255,255,255,.1);
 }
 .footer__brand .nav__logo-bloom { color: #fff; }
-.footer__brand .nav__logo-chiro { color: rgba(255,255,255,.45); }
+.footer__brand .nav__logo-chiro { color: rgba(255,255,255,.6); }
 .footer__brand p { margin-top: 16px; font-size: 13px; line-height: 1.7; color: rgba(255,255,255,.6); }
 .footer__links h4,
 .footer__contact h4 {
@@ -557,7 +557,7 @@ details[open] .faq__question        { color: var(--sage-dark); }
   font-weight: 700;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: rgba(255,255,255,.4);
+  color: rgba(255,255,255,.6);
   margin-bottom: 16px;
 }
 .footer__links ul   { display: flex; flex-direction: column; gap: 10px; }
@@ -568,8 +568,8 @@ details[open] .faq__question        { color: var(--sage-dark); }
 .footer__contact a:hover { color: #fff; }
 .footer__contact .btn--primary { background: var(--sage); border-color: var(--sage); margin-top: 16px; }
 .footer__bottom   { padding: 24px 0; text-align: center; } /* CENTER: single-line copyright */
-.footer__bottom p { font-size: 12px; color: rgba(255,255,255,.35); }
-.footer__disclaimer { font-size: 11px !important; color: rgba(255,255,255,.45) !important; margin-top: 4px; }
+.footer__bottom p { font-size: 12px; color: rgba(255,255,255,.6); }
+.footer__disclaimer { font-size: 11px !important; color: rgba(255,255,255,.6) !important; margin-top: 4px; }
 
 .footer__legal { margin-top: 10px; }
 .footer__legal a,

@@ -846,6 +846,8 @@ details[open] .faq__question        { color: var(--sage-dark); }
   color: #fff;
   font-family: var(--font-display);
   font-weight: 600;
+  font-variant-numeric: lining-nums; /* Playfair's default old-style 3 and 4 drop below the line */
+  line-height: 1;
   display: flex; align-items: center; justify-content: center;
 }
 .steps h3 { font-size: 16px; font-weight: 600; color: var(--forest); margin-bottom: 4px; }

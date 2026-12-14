@@ -351,6 +351,12 @@ if (bookemWidget) {
   if (bookSection && !location.hash && new URLSearchParams(location.search).has('rwg_token')) {
     loadBookem();
     const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 0;
-    window.scrollTo({ top: bookSection.getBoundingClientRect().top + window.scrollY - navH - 16, behavior: 'auto' });
+    // 'instant': the CSS smooth scroll over the whole page can be cut short while images load
+    const jumpToBook = () => window.scrollTo({ top: bookSection.getBoundingClientRect().top + window.scrollY - navH - 16, behavior: 'instant' });
+    jumpToBook();
+    // Re-check once everything has loaded, unless the visitor has already scrolled away
+    window.addEventListener('load', () => {
+      if (Math.abs(bookSection.getBoundingClientRect().top - navH - 16) < 200) jumpToBook();
+    }, { once: true });
   }
 }

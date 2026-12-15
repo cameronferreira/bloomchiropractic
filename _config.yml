@@ -3,3 +3,6 @@
 exclude:
   - scripts
   - CLAUDE.md
+# Jekyll skips dot-folders by default; publish security.txt
+include:
+  - .well-known

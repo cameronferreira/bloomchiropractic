@@ -1,0 +1,4 @@
+Contact: mailto:admin@bloomchiro.co.za
+Expires: 2027-12-15T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://www.bloomchiro.co.za/.well-known/security.txt

@@ -20,6 +20,9 @@ STAGING_DOMAIN="staging.bloomchiro.co.za"
 BOOKEM_BUSINESS_ID="636059f8af864ef49518f4600b04a48d"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
+# Stop before publishing if the site check finds broken links, images, FAQ data or versions
+python3 "$ROOT/scripts/check-site.py" || { echo "Site check failed; staging not published"; exit 1; }
 BUILD="$(mktemp -d)"
 trap 'rm -rf "$BUILD"' EXIT
 

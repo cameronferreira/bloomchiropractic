@@ -30,15 +30,15 @@ def expected_dates():
     s = (ROOT / 'sitemap.xml').read_text()
     for url in re.findall(r'<loc>(.*?)</loc>', s):
         f = page_file(url)
-        if not f.exists():
-            sys.exit(f'sitemap.xml lists {url}, but {f.relative_to(ROOT)} does not exist')
-        yield url, last_changed(f)
+        yield url, (last_changed(f) if f.exists() else None)
 
 
 if __name__ == '__main__':
     p = ROOT / 'sitemap.xml'
     s = p.read_text()
     for url, date in expected_dates():
+        if not page_file(url).exists():
+            sys.exit(f'sitemap.xml lists {url}, but that page does not exist')
         if not date:
             continue  # not committed yet; date it on the next run
         s, n = re.subn(r'(<loc>' + re.escape(url) + r'</loc>\s*<lastmod>)[^<]*(</lastmod>)',

@@ -344,19 +344,4 @@ if (bookemWidget) {
     const a = e.target.closest('a');
     if (a && a.hash === '#book') loadBookem();
   }, true);
-
-  // Google Business Profile "Book online" clicks arrive with ?rwg_token=…
-  // (Reserve with Google). Take those visitors straight to the booking section.
-  const bookSection = document.getElementById('book');
-  if (bookSection && !location.hash && new URLSearchParams(location.search).has('rwg_token')) {
-    loadBookem();
-    const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 0;
-    // 'instant': the CSS smooth scroll over the whole page can be cut short while images load
-    const jumpToBook = () => window.scrollTo({ top: bookSection.getBoundingClientRect().top + window.scrollY - navH - 16, behavior: 'instant' });
-    jumpToBook();
-    // Re-check once everything has loaded, unless the visitor has already scrolled away
-    window.addEventListener('load', () => {
-      if (Math.abs(bookSection.getBoundingClientRect().top - navH - 16) < 200) jumpToBook();
-    }, { once: true });
-  }
 }

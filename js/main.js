@@ -11,6 +11,43 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 /* ── Year ── */
 document.getElementById('year').textContent = new Date().getFullYear();
 
+/* ── Holiday closure notice (21 Dec 2026 – 3 Jan 2027) ──
+   Hides itself from 4 January (Cape Town time); delete this block after that.
+   Shown once per visitor, closed with the button, ✕, Esc or a click outside. */
+(() => {
+  const KEY = 'bloom-holiday-2026';
+  const now = Date.now();
+  if (now < Date.parse('2026-12-21T00:00:00+02:00') || now >= Date.parse('2027-01-04T00:00:00+02:00')) return;
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+
+  const bookHref = document.getElementById('book') ? '#book' : '/#book';
+  const wa = 'https://wa.me/27733075189?text=Hi%20Dr.%20Melissa%2C%20I%27d%20like%20to%20book%20an%20appointment%20from%204%20January.';
+  const wrap = document.createElement('div');
+  wrap.className = 'holiday';
+  wrap.innerHTML = `
+    <div class="holiday__dialog" role="dialog" aria-modal="true" aria-labelledby="holidayTitle">
+      <button type="button" class="holiday__close" aria-label="Close">×</button>
+      <p class="section__eyebrow">Holiday hours</p>
+      <h2 class="holiday__title" id="holidayTitle">We're closed <em>for the holidays</em></h2>
+      <p class="holiday__text">The practice is closed until <strong>Monday, 4 January</strong>. You can still book online for 4 January onwards, or send us a WhatsApp and we'll get you booked in.</p>
+      <div class="holiday__actions">
+        <a href="${bookHref}" class="btn btn--primary">Book online</a>
+        <a href="${wa}" class="btn btn--ghost" target="_blank" rel="noopener">Send us a WhatsApp</a>
+      </div>
+    </div>`;
+  document.body.appendChild(wrap);
+
+  const close = () => {
+    wrap.remove();
+    document.removeEventListener('keydown', onKey);
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+  };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  wrap.addEventListener('click', (e) => { if (e.target === wrap || e.target.closest('.holiday__close, .holiday__actions a')) close(); });
+  wrap.querySelector('.holiday__actions .btn--primary').focus({ preventScroll: true });
+})();
+
 /* ── Scroll progress bar ── */
 const progressBar = document.createElement('div');
 progressBar.id = 'scroll-progress';

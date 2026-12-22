@@ -581,6 +581,20 @@ details[open] .faq__question        { color: var(--sage-dark); }
 /* ── COOKIE CONSENT — the site uses the --inline variant: a small card,
    bottom-left, clear of the Book Now pill. The base class is a centred
    dialog over a dimmed page, kept for an opt-in setup. ── */
+/* ── Holiday closure notice (remove after 4 Jan 2027, with its block in main.js) ── */
+.holiday { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(30,45,31,.45); }
+.holiday__dialog { position: relative; width: 100%; max-width: 460px; padding: 36px 32px 32px; background: var(--card-bg); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+.holiday__title { font-family: var(--font-display); font-size: clamp(24px, 4vw, 30px); line-height: 1.2; color: var(--forest); margin-bottom: 14px; }
+.holiday__title em { color: var(--sage); }
+.holiday__text { font-size: 16px; line-height: 1.6; color: var(--text); margin-bottom: 24px; }
+.holiday__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.holiday__close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--text-muted); font-size: 26px; line-height: 1; cursor: pointer; }
+.holiday__close:hover { background: var(--blush); color: var(--forest); }
+@media (max-width: 600px) {
+  .holiday__dialog { padding: 32px 20px 24px; }
+  .holiday__actions .btn { width: 100%; justify-content: center; }
+}
+
 .cookie-consent {
   position: fixed;
   inset: 0;

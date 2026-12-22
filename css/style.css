@@ -592,6 +592,7 @@ details[open] .faq__question        { color: var(--sage-dark); }
 .holiday__close:hover { background: var(--blush); color: var(--forest); }
 @media (max-width: 600px) {
   .holiday__dialog { padding: 32px 20px 24px; }
+  .holiday .section__eyebrow { text-align: left; }
   .holiday__actions .btn { width: 100%; justify-content: center; }
 }
 

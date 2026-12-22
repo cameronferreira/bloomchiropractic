@@ -29,7 +29,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
       <button type="button" class="holiday__close" aria-label="Close">×</button>
       <p class="section__eyebrow">Needle-ss to say, we&#39;re closed</p>
       <h2 class="holiday__title" id="holidayTitle">See you <em>neck-st year.</em></h2>
-      <p class="holiday__text">We're spine-ding the holidays with family. Back at the crack of dawn on <strong>Monday, 4 January</strong>. Book online or WhatsApp us for 4 January onwards.</p>
+      <p class="holiday__text">We're spine-ding the holidays with family and will be back at the crack of dawn on <strong>Monday, 4 January</strong>. Book online or WhatsApp us for 4 January onwards.</p>
       <div class="holiday__actions">
         <a href="${bookHref}" class="btn btn--primary">Book online</a>
         <a href="${wa}" class="btn btn--ghost" target="_blank" rel="noopener">Send us a WhatsApp</a>

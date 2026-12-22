@@ -28,7 +28,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     <div class="holiday__dialog" role="dialog" aria-modal="true" aria-labelledby="holidayTitle">
       <button type="button" class="holiday__close" aria-label="Close">×</button>
       <p class="section__eyebrow">Holiday hours</p>
-      <h2 class="holiday__title" id="holidayTitle">We're closed <em>for the holidays</em></h2>
+      <h2 class="holiday__title" id="holidayTitle">See you <em>neck-st year.</em></h2>
       <p class="holiday__text">The practice is closed until <strong>Monday, 4 January</strong>. You can still book online for 4 January onwards, or send us a WhatsApp and we'll get you booked in.</p>
       <div class="holiday__actions">
         <a href="${bookHref}" class="btn btn--primary">Book online</a>

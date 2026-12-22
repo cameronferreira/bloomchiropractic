@@ -45,7 +45,16 @@ document.getElementById('year').textContent = new Date().getFullYear();
   const onKey = (e) => { if (e.key === 'Escape') close(); };
   document.addEventListener('keydown', onKey);
   wrap.addEventListener('click', (e) => { if (e.target === wrap || e.target.closest('.holiday__close, .holiday__actions a')) close(); });
-  wrap.querySelector('.holiday__actions .btn--primary').focus({ preventScroll: true });
+  // Reveal once the web fonts are in (max 1 s), so the text doesn't flash in the fallback font first
+  let shown = false;
+  const show = () => {
+    if (shown || !wrap.isConnected) return;
+    shown = true;
+    wrap.classList.add('is-visible');
+    wrap.querySelector('.holiday__actions .btn--primary').focus({ preventScroll: true });
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(show);
+  setTimeout(show, 1000);
 })();
 
 /* ── Scroll progress bar ── */

@@ -101,7 +101,8 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     if (!target) return;
     e.preventDefault();
     const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'));
-    const top  = target.getBoundingClientRect().top + window.scrollY - navH - 16;
+    // Sections carry their own top padding, so stop exactly under the nav (no strip of the section above)
+    const top  = target.getBoundingClientRect().top + window.scrollY - navH;
     window.scrollTo({ top, behavior: 'smooth' });
   });
 });

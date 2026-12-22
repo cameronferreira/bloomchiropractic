@@ -42,6 +42,8 @@
 /* ── RESET ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
+/* Links arriving from another page (e.g. /#book) stop just under the fixed nav */
+section[id] { scroll-margin-top: var(--nav-h); }
 body {
   font-family: var(--font-body);
   font-size: 16px;

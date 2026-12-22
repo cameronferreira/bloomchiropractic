@@ -34,7 +34,6 @@ document.getElementById('year').textContent = new Date().getFullYear();
         <a href="${bookHref}" class="btn btn--primary">Book online</a>
         <a href="${wa}" class="btn btn--ghost" target="_blank" rel="noopener">Send us a WhatsApp</a>
       </div>
-      <svg class="holiday__motif" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q300 5 600 30 Q900 55 1200 30" stroke="#5C7A5E" stroke-width="1.5" fill="none" opacity="0.35"/><path d="M0 30 Q300 55 600 30 Q900 5 1200 30" stroke="#A8903A" stroke-width="1" fill="none" opacity="0.3"/><circle cx="600" cy="30" r="5" fill="#A8903A" opacity="0.55"/><circle cx="300" cy="17" r="4" fill="#5C7A5E" opacity="0.45"/><circle cx="900" cy="43" r="4" fill="#5C7A5E" opacity="0.45"/></svg>
     </div>`;
   document.body.appendChild(wrap);
 

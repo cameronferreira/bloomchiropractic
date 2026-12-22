@@ -26,6 +26,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   wrap.className = 'holiday';
   wrap.innerHTML = `
     <div class="holiday__dialog" role="dialog" aria-modal="true" aria-labelledby="holidayTitle">
+      <svg class="holiday__motif" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q300 5 600 30 Q900 55 1200 30" stroke="#5C7A5E" stroke-width="1.5" fill="none" opacity="0.35"/><path d="M0 30 Q300 55 600 30 Q900 5 1200 30" stroke="#A8903A" stroke-width="1" fill="none" opacity="0.3"/><circle cx="600" cy="30" r="5" fill="#A8903A" opacity="0.55"/><circle cx="300" cy="17" r="4" fill="#5C7A5E" opacity="0.45"/><circle cx="900" cy="43" r="4" fill="#5C7A5E" opacity="0.45"/></svg>
       <button type="button" class="holiday__close" aria-label="Close">×</button>
       <p class="section__eyebrow">Needle-ss to say, we&#39;re closed</p>
       <h2 class="holiday__title" id="holidayTitle">See you <em>neck-st year.</em></h2>

@@ -584,7 +584,7 @@ details[open] .faq__question        { color: var(--sage-dark); }
 /* ── Holiday closure notice (remove after 4 Jan 2027, with its block in main.js) ── */
 .holiday { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(30,45,31,.45); }
 .holiday__dialog { position: relative; width: 100%; max-width: 460px; padding: 36px 32px 32px; background: var(--card-bg); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); overflow: hidden; }
-.holiday__motif { display: block; width: calc(100% + 64px); height: 28px; margin: -18px -32px 14px; }
+.holiday__motif { display: block; width: calc(100% + 64px); height: 28px; margin: 24px -32px -18px; }
 .holiday__title { font-family: var(--font-display); font-size: clamp(24px, 4vw, 30px); line-height: 1.2; color: var(--forest); margin-bottom: 14px; }
 .holiday__title em { color: var(--sage); }
 .holiday__text { font-size: 16px; line-height: 1.6; color: var(--text); margin-bottom: 24px; }
@@ -593,7 +593,7 @@ details[open] .faq__question        { color: var(--sage-dark); }
 .holiday__close:hover { background: var(--blush); color: var(--forest); }
 @media (max-width: 600px) {
   .holiday__dialog { padding: 32px 20px 24px; }
-  .holiday__motif { width: calc(100% + 40px); margin: -14px -20px 12px; }
+  .holiday__motif { width: calc(100% + 40px); margin: 20px -20px -12px; }
   .holiday .section__eyebrow { text-align: left; }
   .holiday__actions .btn { width: 100%; justify-content: center; }
 }

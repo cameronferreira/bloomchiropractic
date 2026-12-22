@@ -12,6 +12,15 @@
    ============================================================ */
 
 /* ── TOKENS ── */
+/* ── FONTS: self-hosted (latin subset, variable weight) with metric-matched fallbacks,
+   so text barely shifts when the web font replaces the fallback ── */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/playfair-display-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400 700; font-display: swap; src: url('/fonts/playfair-display-italic-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'), local('ArialMT'); size-adjust: 107.74%; ascent-override: 89.92%; descent-override: 22.39%; line-gap-override: 0%; }
+@font-face { font-family: 'Playfair Display Fallback'; font-style: normal; src: local('Georgia'); size-adjust: 103.84%; ascent-override: 104.2%; descent-override: 24.17%; line-gap-override: 0%; }
+@font-face { font-family: 'Playfair Display Fallback'; font-style: italic; src: local('Georgia Italic'), local('Georgia-Italic'); size-adjust: 99.1%; ascent-override: 109.18%; descent-override: 25.33%; line-gap-override: 0%; }
+
 :root {
   --sage:       #5C7A5E;
   --sage-dark:  #3D5440;
@@ -35,8 +44,8 @@
   --nav-h:      72px;
   --whatsapp:   #25D366;
   --container:  1160px;
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body:    'Inter', system-ui, sans-serif;
+  --font-display: 'Playfair Display', 'Playfair Display Fallback', Georgia, serif;
+  --font-body:    'Inter', 'Inter Fallback', system-ui, sans-serif;
 }
 
 /* ── RESET ── */

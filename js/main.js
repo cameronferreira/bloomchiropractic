@@ -37,8 +37,14 @@ document.getElementById('year').textContent = new Date().getFullYear();
     </div>`;
   document.body.appendChild(wrap);
 
+  // Hide now, remove after the tap has finished: mobile Safari can drop a link's
+  // action if the link is taken out of the page while its tap is being handled
+  let closed = false;
   const close = () => {
-    wrap.remove();
+    closed = true;
+    wrap.classList.remove('is-visible');
+    wrap.style.pointerEvents = 'none';
+    setTimeout(() => wrap.remove(), 300);
     document.removeEventListener('keydown', onKey);
     try { localStorage.setItem(KEY, '1'); } catch (e) {}
   };
@@ -48,10 +54,13 @@ document.getElementById('year').textContent = new Date().getFullYear();
   // Reveal once the web fonts are in (max 1 s), so the text doesn't flash in the fallback font first
   let shown = false;
   const show = () => {
-    if (shown || !wrap.isConnected) return;
+    if (shown || closed) return;
     shown = true;
     wrap.classList.add('is-visible');
-    wrap.querySelector('.holiday__actions .btn--primary').focus({ preventScroll: true });
+    // Keyboard users start on the Book button; skipped on touch screens, where it can swallow the first tap
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      wrap.querySelector('.holiday__actions .btn--primary').focus({ preventScroll: true });
+    }
   };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(show);
   setTimeout(show, 1000);
